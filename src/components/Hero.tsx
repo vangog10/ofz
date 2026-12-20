@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { animated, useReducedMotion, useSpring, useTrail } from "@react-spring/web";
-import heroImg from "../assets/hero.jpg";
+import heroImg from "../assets/Hero.jpg";
 import { ArrowRight } from "lucide-react";
 import PrimaryButton from "./PrimaryButton";
 import ScrollDot from "./ScrollDot";
