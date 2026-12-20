@@ -10,7 +10,7 @@ import Footer from "./components/Footer";
 export default function App() {
   return (
     // Колонка на весь экран: main забирает свободное место, футер всегда
-    // прижат к низу — под ним не остаётся белой полосы.
+    // прижат к низу – под ним не остаётся белой полосы.
     <div className="flex min-h-dvh flex-col bg-white">
       <Header />
       <main className="flex-1">

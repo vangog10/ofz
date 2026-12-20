@@ -22,7 +22,7 @@ export default function Steps() {
 
   return (
     <section id="steps" className="relative scroll-mt-24 overflow-hidden bg-white py-20 sm:py-28">
-      <div className="pointer-events-none absolute left-1/2 top-0 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-brand-100/60 blur-[100px]" />
+      
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal>
@@ -32,7 +32,7 @@ export default function Steps() {
               Как это работает?
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-base font-medium text-neutral-500 sm:text-lg">
-              От заявки до готового решения — четыре шага.
+              От заявки до готового решения – четыре шага.
             </p>
           </div>
         </Reveal>

@@ -7,7 +7,7 @@ import { useHoverCapable } from "../hooks/useHoverCapable";
 type Props = {
   children: ReactNode;
   className?: string;
-  /** Если указан — рендерится как ссылка. */
+  /** Если указан – рендерится как ссылка. */
   href?: string;
   /** Для кнопки: тип. */
   type?: "button" | "submit";
@@ -19,7 +19,7 @@ type Props = {
 /**
  * Основная кнопка проекта.
  * Отклик мгновенный (Apple: реакция на pointer-down, а не на клик),
- * подъём и блик — на пружинах, с уважением к prefers-reduced-motion.
+ * подъём и блик – на пружинах, с уважением к prefers-reduced-motion.
  */
 export default function PrimaryButton({
   children,

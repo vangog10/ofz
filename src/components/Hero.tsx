@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { animated, useReducedMotion, useSpring, useTrail } from "@react-spring/web";
-import heroImg from "../assets/hero.png";
+import heroImg from "../assets/hero.jpg";
 import { ArrowRight } from "lucide-react";
 import PrimaryButton from "./PrimaryButton";
 import ScrollDot from "./ScrollDot";
@@ -12,7 +12,7 @@ import { HERO_CARDS, HERO_CARD_POS, HERO_LINES, HERO_WORD_COUNT, springCine, spr
 export default function Hero() {
   const reduce = useReducedMotion() === true;
 
-  // Параллакс на пружине: скролл задаёт цель, пружина — движение.
+  // Параллакс на пружине: скролл задаёт цель, пружина – движение.
   const [parallax, parallaxApi] = useSpring(() => ({
     y: 0,
     config: { mass: 1, tension: 120, friction: 24 },
@@ -20,7 +20,7 @@ export default function Hero() {
 
   useEffect(() => {
     if (reduce) return;
-    // Параллакс — только для точных указателей и широких экранов:
+    // Параллакс – только для точных указателей и широких экранов:
     // на таче скользящее фото выглядит как баг.
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches && window.innerWidth >= 768;
     if (!fine) return;
@@ -118,7 +118,7 @@ export default function Hero() {
       {/* Декор */}
       <div className="pointer-events-none absolute -bottom-40 -left-40 h-[28rem] w-[28rem] rounded-full bg-brand-500/30 blur-[110px]" />
 
-      {/* Парящие карточки преимуществ — поверх фото, вразброс по правой части */}
+      {/* Парящие карточки преимуществ – поверх фото, вразброс по правой части */}
       <div className="pointer-events-none absolute inset-0 hidden lg:block">
         {HERO_CARDS.map((card, i) => (
           <FloatingCard
@@ -143,45 +143,46 @@ export default function Hero() {
             </span>
           </span>
         </animated.div>
+        <div>
+          <h1 className="flex flex-col text-[clamp(2.1rem,4.6vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-balance">
+            {HERO_LINES.map((line, li) => (
+              <span key={li} className="block">
+                {line.map((word) => {
+                  const i = wordIndex++;
+                  const accent = word === "компетенция";
+                  const dim = word === "–";
+                  return (
+                    <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+                      <animated.span
+                        style={words[i]}
+                        className={cn(
+                          "inline-block",
+                          accent &&
+                            "bg-gradient-to-r from-brand-300 via-brand-400 to-brand-500 bg-clip-text text-transparent",
+                          dim && "text-white"
+                        )}
+                      >
+                        {word}
+                      </animated.span>
+                    </span>
+                  );
+                })}
+              </span>
+            ))}
+          </h1>
 
-        <h1 className="max-w-3xl text-[clamp(2.1rem,4.6vw,3.75rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-balance">
-          {HERO_LINES.map((line, li) => (
-            <span key={li} className="block">
-              {line.map((word) => {
-                const i = wordIndex++;
-                const accent = word === "компетенция";
-                const dim = word === "—";
-                return (
-                  <span key={word} className="mr-[0.22em] inline-block overflow-hidden pb-[0.12em] align-bottom">
-                    <animated.span
-                      style={words[i]}
-                      className={cn(
-                        "inline-block",
-                        accent &&
-                          "bg-gradient-to-r from-brand-300 via-brand-400 to-brand-500 bg-clip-text text-transparent",
-                        dim && "text-white"
-                      )}
-                    >
-                      {word}
-                    </animated.span>
-                  </span>
-                );
-              })}
-            </span>
-          ))}
-        </h1>
+          <animated.div
+            style={{ opacity: line.opacity, scaleX: line.scaleX, transformOrigin: "left center" }}
+            className="mt-5 h-0.5 w-20 rounded-full bg-brand-500"
+          />
 
-        <animated.div
-          style={{ opacity: line.opacity, scaleX: line.scaleX, transformOrigin: "left center" }}
-          className="mt-5 h-0.5 w-20 rounded-full bg-brand-500"
-        />
-
-        <animated.p
-          style={{ opacity: lead.opacity, y: lead.y }}
-          className="mt-5 max-w-md text-lg font-bold leading-snug text-white/85 sm:text-xl"
-        >
-          Соберём команду студентов и учёных под вашу задачу — от брифа до готового решения
-        </animated.p>
+          <animated.p
+            style={{ opacity: lead.opacity, y: lead.y }}
+            className="mt-5 mb-10 w-xl text-[24px] font-bold leading-snug text-white/60"
+          >
+            Соберём команду студентов под вашу задачу –<br/> от брифа до готового решения
+          </animated.p>
+        </div>
 
         <animated.div style={cta} className="mt-6 flex flex-wrap items-center gap-5 sm:gap-7">
           <PrimaryButton href="#apply" className="px-7 py-3 text-base">

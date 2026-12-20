@@ -52,7 +52,7 @@ export default function Header() {
           href="https://tpu.ru/"
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Томский политехнический университет — перейти на tpu.ru"
+          aria-label="Томский политехнический университет – перейти на tpu.ru"
           className="group"
         >
           <TpuLogo className="h-8 w-auto sm:h-10" />
@@ -87,10 +87,10 @@ export default function Header() {
               +7 (3822) 701-777
             </a>
             <a
-              href="mailto:tpu@tpu.ru"
+              href="mailto:drobysheva_aa@tpu.ru"
               className="block text-xs font-medium text-neutral-500 transition-colors hover:text-brand-600"
             >
-              tpu@tpu.ru
+              drobysheva_aa@tpu.ru
             </a>
           </div>
           <PrimaryButton href="#apply" className="px-3.5 py-2 text-[13px] sm:px-5 sm:py-2.5 sm:text-sm">

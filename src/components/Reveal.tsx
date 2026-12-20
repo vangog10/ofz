@@ -13,7 +13,7 @@ type Props = {
   style?: CSSProperties;
 };
 
-/** Плавное появление блока при прокрутке — на пружине, с поддержкой reduced motion. */
+/** Плавное появление блока при прокрутке – на пружине, с поддержкой reduced motion. */
 export default function Reveal({ children, className, delay = 0, direction = "up", style }: Props) {
   const [ref, inView] = useInView<HTMLDivElement>();
   const reduce = useReducedMotion() === true;

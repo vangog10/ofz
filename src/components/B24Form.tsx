@@ -13,14 +13,14 @@ type Props = {
  *
  * Загрузчик Битрикса рисует форму рядом со своим `<script data-b24-form>`.
  * Поэтому маркер-скрипт создаётся внутри контейнера-хоста (а не в index.html),
- * иначе форма встаёт после `#root` — то есть под футером.
+ * иначе форма встаёт после `#root` – то есть под футером.
  */
 export default function B24Form({ className }: Props) {
   const host = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const el = host.current;
-    // StrictMode в dev запускает эффект дважды — второй раз форму не дублируем.
+    // StrictMode в dev запускает эффект дважды – второй раз форму не дублируем.
     if (!el || el.dataset.mounted === "1") return;
     el.dataset.mounted = "1";
 

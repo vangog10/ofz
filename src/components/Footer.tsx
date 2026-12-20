@@ -1,8 +1,7 @@
-import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
+import { Mail, Phone } from "lucide-react";
 import Reveal from "./Reveal";
 import tpuBlackLogo from "../assets/logos/TPU_black.logo.png";
 import FooterLink from "./FooterLink";
-import FooterRow from "./FooterRow";
 import { FOOTER_COLUMN_TITLE_CLS } from "../constants";
 
 export default function Footer() {
@@ -13,13 +12,13 @@ export default function Footer() {
 
       <div className="relative mx-auto max-w-7xl px-5 pb-[calc(2rem+env(safe-area-inset-bottom,0px))] pt-16 sm:px-8 sm:pt-20">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_auto_auto] lg:items-stretch lg:gap-16">
-          {/* Логотип — по высоте колонок справа, чтобы блок не выбивался */}
+          {/* Логотип – по высоте колонок справа, чтобы блок не выбивался */}
           <Reveal direction="none" className="lg:h-full">
             <a
               href="https://tpu.ru/"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Томский политехнический университет — перейти на tpu.ru"
+              aria-label="Томский политехнический университет – перейти на tpu.ru"
               className="inline-block"
             >
               <img
@@ -36,14 +35,12 @@ export default function Footer() {
               <h3 className={FOOTER_COLUMN_TITLE_CLS}>Контакты</h3>
               <ul className="mt-6 space-y-3.5">
                 <li>
-                  <FooterLink icon={<Phone className="h-5 w-5" />} label="+7 (3822) 701-777" href="tel:+73822701777" />
+                  <FooterLink icon={<Phone className="h-5 w-5" />} label="+7 (3822) 701777 Вн.т. 4415" href="tel:+73822701777" />
                 </li>
                 <li>
-                  <FooterLink icon={<Mail className="h-5 w-5" />} label="tpu@tpu.ru" href="mailto:tpu@tpu.ru" />
+                  <FooterLink icon={<Mail className="h-5 w-5" />} label="drobysheva_aa@tpu.ru" href="mailto:drobysheva_aa@tpu.ru" />
                 </li>
-                <li>
-                  <FooterRow icon={<MapPin className="h-5 w-5" />} label="г. Томск, ул. Ленина, 30" />
-                </li>
+
               </ul>
             </div>
           </Reveal>
@@ -51,13 +48,13 @@ export default function Footer() {
           {/* Социальные сети */}
           <Reveal delay={200} direction="none">
             <div>
-              <h3 className={FOOTER_COLUMN_TITLE_CLS}>Социальные сети</h3>
+              {/* <h3 className={FOOTER_COLUMN_TITLE_CLS}>Социальные сети</h3> */}
               <ul className="mt-6 space-y-3.5">
                 <li>
-                  <FooterLink icon={<Send className="h-5 w-5" />} label="Telegram" href="#" />
+                  {/* <FooterLink icon={<Send className="h-5 w-5" />} label="Telegram" href="#" /> */}
                 </li>
                 <li>
-                  <FooterLink icon={<MessageCircle className="h-5 w-5" />} label="VKontakte" href="#" />
+                  {/* <FooterLink icon={<MessageCircle className="h-5 w-5" />} label="VKontakte" href="#" /> */}
                 </li>
               </ul>
             </div>

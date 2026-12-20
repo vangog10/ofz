@@ -1,5 +1,5 @@
 import { animated, useReducedMotion, useSpring } from "@react-spring/web";
-import teamImg from "../assets/team.png";
+import teamImg from "../assets/team.jpg";
 import { cn } from "../utils/cn";
 import { springCine } from "../constants";
 import { useHoverCapable } from "../hooks/useHoverCapable";

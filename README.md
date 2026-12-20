@@ -1,4 +1,4 @@
-# ТПУ — лендинг «Ваш вызов, наша компетенция»
+# ТПУ – лендинг «Ваш вызов, наша компетенция»
 
 React + TypeScript + Vite + Tailwind CSS 4, шрифт ALS Sirius.
 
@@ -14,7 +14,7 @@ npm run preview  # проверка собранной версии
 ## Деплой на GitHub Pages
 
 Сайт собирается и публикуется workflow `.github/workflows/deploy.yml`: на каждый
-пуш в `master` или `v2`, а также вручную — **Actions → Deploy to GitHub Pages → Run workflow**.
+пуш в `master` или `v2`, а также вручную – **Actions → Deploy to GitHub Pages → Run workflow**.
 Папка `dist` в репозиторий не коммитится, Pages получает её артефактом.
 
 Что включить один раз в настройках репозитория:
@@ -23,27 +23,27 @@ npm run preview  # проверка собранной версии
 2. Права в **Settings → Actions → General → Workflow permissions** менять не нужно:
    workflow сам запрашивает `pages: write` и `id-token: write`.
 
-Адрес сайта: `https://<owner>.github.io/ofz/` (у нас — `https://vangog10.github.io/ofz/`).
+Адрес сайта: `https://<owner>.github.io/ofz/` (у нас – `https://vangog10.github.io/ofz/`).
 
 ### Если деплой падает с «Branch "…" is not allowed to deploy to github-pages»
 
 GitHub сам создаёт для Pages окружение `github-pages` и по умолчанию разрешает
-деплой только из ветки по умолчанию (`master`). Пуш из любой другой ветки —
-например, `v2` — режется правилом защиты окружения, и job `deploy` даже не
+деплой только из ветки по умолчанию (`master`). Пуш из любой другой ветки –
+например, `v2` – режется правилом защиты окружения, и job `deploy` даже не
 стартует.
 
 Разрешить ветку: **Settings → Environments → `github-pages` → Deployment branches
 and tags → No restrictions** (или «Selected branches» и добавить `v2`). После
-этого код менять не нужно — достаточно перезапустить упавший запуск:
+этого код менять не нужно – достаточно перезапустить упавший запуск:
 **Actions → Deploy to GitHub Pages → Re-run all jobs**.
 
-Если публиковать нужно только с основной ветки — оставьте в `deploy.yml`
+Если публиковать нужно только с основной ветки – оставьте в `deploy.yml`
 `branches: [master]` и вливайте изменения туда.
 
 Префикс пути `/ofz/` сборка берёт из переменной окружения `GITHUB_REPOSITORY`
 (см. `vite.config.ts`), поэтому локальные `npm run dev` и `npm run preview`
 работают от корня. Если появится свой домен или user-site `<owner>.github.io`,
-сайт переедет в корень — тогда в `vite.config.ts` нужно жёстко поставить `base: "/"`.
+сайт переедет в корень – тогда в `vite.config.ts` нужно жёстко поставить `base: "/"`.
 
 ## Шаблон Vite
 
